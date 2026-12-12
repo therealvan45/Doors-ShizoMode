@@ -44,7 +44,7 @@ local entity = spawner.Create({
 	},
 	Damage = {
 		Enabled = true,
-		Range = 80,
+		Range = 10,
 		Amount = 0,
 		IgnoreHiding = true
 	},
