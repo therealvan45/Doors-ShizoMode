@@ -1,0 +1,359 @@
+--All properties for your shizomode by van
+BrainDamage=false -- enables crazy effects
+Tooshaky=false -- enables a loop changing 0.01 health. You will shake so much.
+RandomizerTurnedOn=true -- turns a randomized song system.
+Musicccc=false -- enables or disabled music
+MusicPlaybackSpeed=1
+BadAtGame=false
+SpeedrunMode=false
+blacklist_hard_enteties=false
+Sprint=true
+
+TavrosFriendly=false
+
+DeveloperMode=false
+
+DebugMode=false -- announces when an entity will spawn
+GameSeed=game.ReplicatedStorage.GameData.GameSeed.Value
+
+--buggy seeds:64483325(closed door has collide problems + halt)
+
+Seed=GameSeed -- 59742446 seed(Early HodilkinBrodilkin appearence), 59746291 seed(Early E142 appearence), 62002014(koronba spawns two times with utane uta once, early spawn of heap's alcohol..) 62002279(heap's second great appearence) 63817365 (silence appears nearly on third-fourth door) tavros why(64483061) tavros appears two times in a row, silence. clearly what the hell is happening in this seed(65070829)
+local function SaySomething(text)
+    task.spawn(function()
+    require(game.Players.LocalPlayer.PlayerGui.MainUI.Initiator.Main_Game).caption(text,true)
+    end)
+end
+
+loadsystem=false
+
+if loadsystem then
+local Cache = {}
+--Credits to Ai for cache system.
+local oldNamecall
+oldNamecall = hookmetamethod(game, "__namecall", newcclosure(function(self, ...)
+    local method = getnamecallmethod()
+    if self == game and method == "HttpGet" then
+        local url = ...
+        if Cache[url] then
+            return Cache[url]
+        end
+        local res = oldNamecall(self, ...)
+        Cache[url] = res
+        return res
+    end
+    return oldNamecall(self, ...)
+end))
+
+local Urls={
+    "https://github.com/therealvan45/Doors-ShizoMode/blob/main/Kai.png?raw=true",
+    "https://raw.githubusercontent.com/therealvan45/Doors-ShizoMode/refs/heads/main/Silence.txt",
+    "https://raw.githubusercontent.com/therealvan45/Doors-ShizoMode/refs/heads/main/ToolForNoobd.txt",
+    "https://raw.githubusercontent.com/therealvan45/Doors-ShizoMode/refs/heads/main/Kai.txt",
+    "https://raw.githubusercontent.com/therealvan45/Doors-ShizoMode/refs/heads/main/Utane_Uta.txt",
+    "https://raw.githubusercontent.com/therealvan45/Doors-ShizoMode/refs/heads/main/HodilkiBrod.txt",
+    "https://raw.githubusercontent.com/therealvan45/Doors-ShizoMode/refs/heads/main/Koronba.txt",
+    "https://raw.githubusercontent.com/therealvan45/Doors-ShizoMode/refs/heads/main/E142.txt",
+    "https://raw.githubusercontent.com/therealvan45/Doors-ShizoMode/refs/heads/main/Hyuikopk.txt",
+    "https://raw.githubusercontent.com/therealvan45/Doors-ShizoMode/refs/heads/main/BeerSpawn.txt",
+    "https://raw.githubusercontent.com/therealvan45/Doors-ShizoMode/refs/heads/main/Heap.txt",
+    "https://github.com/therealvan45/Doors-ShizoMode/raw/refs/heads/main/SyobonActionFriendly.rbxm",
+}
+
+for O,link in ipairs(Urls) do
+    game:HttpGet(link)
+    SaySomething(O.. " Asset Has Loaded")
+end
+end
+
+local Rng=Random.new(Seed)
+local RngForWaitEnt=Random.new(Seed)
+local RngForTools=Random.new(Seed)
+SpawnSyobon=true
+if SpawnSyobon then
+    catload='catload.txt'
+    writefile(catload,game:HttpGet("https://github.com/therealvan45/Doors-ShizoMode/raw/refs/heads/main/SyobonActionFriendly.rbxm"))
+    d=getcustomasset(catload)
+    delfile(catload)
+    a=game.InsertService:LoadLocalAsset(d)
+    a.Parent=Workspace.CurrentRooms["0"]
+    a.catmario.CFrame=CFrame.new(259.396881, 1.37350047, -19.3145008, -0.718110681, -4.94678725e-21, 0.695928872, -1.11711509e-21, 1, 5.95545726e-21, -0.695928872, 3.49924501e-21, -0.718110681)
+end
+
+require(game.Players.LocalPlayer.PlayerGui.MainUI.Initiator.Main_Game).caption("Loaded! Also this script is still in beta test. Expect more things in the future.",true)
+game.ReplicatedStorage.GameData.LatestRoom.Changed:Wait()
+require(game.Players.LocalPlayer.PlayerGui.MainUI.Initiator.Main_Game).caption("ShizoMode is ACTIVATEDDDD.",true)
+if SpeedrunMode then
+    
+else
+    if Sprint and not SpeedrunMode then
+        loadstring(game:HttpGet("https://raw.githubusercontent.com/no12356/DoorSuff/main/OtherSuff/Sprint"))()
+    end
+end
+---====== Load achievement giver ======---
+local achievementGiver = loadstring(game:HttpGet("https://raw.githubusercontent.com/RegularVynixu/Utilities/main/Doors/Custom%20Achievements/Source.lua"))()
+
+SillyKaiImage=writefile("KaiIsCute.png", game:HttpGet("https://github.com/therealvan45/Doors-ShizoMode/blob/main/Kai.png?raw=true"))
+---====== Display achievement ======---
+achievementGiver({
+    Title = "Credits",
+    Desc = "",
+    Reason = "Made by therealvan45, Sprint made by no12356 i think",
+    Image = getcustomasset("KaiIsCute.png")
+})
+delfile("KaiIsCute.png")
+
+function executefromhttp(link)
+    task.spawn(function()
+    loadstring(game:HttpGet(link))()
+    end)
+end
+if BadAtGame==true then
+    SaySomething("Wait a minute cowboy! I heard that you are bad at this game and at this mode.")
+    game.Players.LocalPlayer.Character.HumanoidRootPart.Anchored=true
+    wait(5)
+    SaySomething("Here, take this. this will help you. BUT use it in right ways.")
+    executefromhttp("https://raw.githubusercontent.com/therealvan45/Doors-ShizoMode/refs/heads/main/ToolForNoobd.txt")
+    game.Players.LocalPlayer.Character.HumanoidRootPart.Anchored=false
+end
+
+
+
+LinkToMusic=nil
+
+MusicList={"https://github.com/therealvan45/Doors-ShizoMode/raw/refs/heads/main/emptyyy.wav","https://github.com/therealvan45/Doors-ShizoMode/raw/refs/heads/main/Lamprey%20Hole.wav","https://github.com/therealvan45/Doors-ShizoMode/raw/refs/heads/main/Granite.wav"}
+
+if Musicccc==true then
+    require(game.Players.LocalPlayer.PlayerGui.MainUI.Initiator.Main_Game).caption("Also take a listen to the music while playing. :>>",true)
+    if RandomizerTurnedOn==false then
+        LinkToMusic=MusicList[3]
+    else
+        LinkToMusic=MusicList[math.random(#MusicList)]
+        print(LinkToMusic)
+    end
+
+writefile("AmazingMusicForShizo.wav",game:HttpGet(LinkToMusic))
+CoolCustomizedMusic=getcustomasset("AmazingMusicForShizo.wav")
+CoolMusic=Instance.new("Sound",Workspace)
+CoolMusic.Name="AJAJDJDHDHSKJDSH"
+CoolMusic.SoundId=CoolCustomizedMusic
+CoolMusic.Looped=false
+CoolMusic.Volume=2
+CoolMusic.PlaybackSpeed=MusicPlaybackSpeed
+if not CoolMusic.Loaded then CoolMusic.Loaded:Wait() end
+CoolMusic:Play()
+
+OldMusic=LinkToMusic
+CoolMusic.Ended:Connect(function()
+    if RandomizerTurnedOn then
+    repeat LinkToMusic=MusicList[math.random(#MusicList)]
+    until LinkToMusic~=OldMusic
+        writefile("AmazingMusicForShizo.wav",game:HttpGet(LinkToMusic))
+        CoolCustomizedMusic=getcustomasset("AmazingMusicForShizo.wav")
+        CoolMusic.SoundId=CoolCustomizedMusic
+        if not CoolMusic.Loaded then CoolMusic.Loaded:Wait() end
+        CoolMusic.TimePosition=0
+        CoolMusic:Play()
+        OldMusic=LinkToMusic
+    else
+        CoolMusic.TimePosition=0
+        CoolMusic:Play()
+    end
+end)
+end
+
+if BrainDamage==true then
+task.spawn(function()
+    while true do
+        workspace.CurrentCamera.FieldOfView=math.random(40,140)
+        game.Lighting.ExposureCompensation=math.random(2,3)
+        if Tooshaky==true then 
+            game.Players.LocalPlayer.Character.Humanoid.Health=0.01
+        end
+        if Musicccc==true then
+            game.Lighting.Ambient=Color3.fromHSV((tick())%1,1,1)
+            game.Lighting.Brightness=CoolMusic.PlaybackLoudness/2000
+            game.Lighting.OutdoorAmbient=Color3.fromHSV((tick())%1,1,1)
+        else
+            game.Lighting.Ambient=Color3.fromHSV((tick())%1,1,1)
+            game.Lighting.Brightness=4
+            game.Lighting.OutdoorAmbient=Color3.fromHSV((tick())%1,1,1)
+        end
+        wait()
+    end
+end)
+end
+if SpeedrunMode then
+    SaySomething("Hurry Up! You have to end this game under 25 minutes, or else you will be destroyed.")
+    task.spawn(function()
+        SaySomething("Time started.. 25 minutes.")
+        task.spawn(function()
+            while true do
+                game.Players.LocalPlayer.Character.Humanoid.WalkSpeed=20
+                game.Workspace.CurrentCamera.FieldOfView=130
+                task.wait()
+            end
+        end)
+        task.wait(1500)
+        SaySomething("Times, Up..")
+        task.wait(1)
+        hinass={"You are too slow","next time try to get better and faster!"}
+        clraa="Blue"
+        game.Players.LocalPlayer.Character.Humanoid.Health=0
+        firesignal(game.ReplicatedStorage.RemotesFolder.DeathHint.OnClientEvent,hinass,clraa)
+        local plr = game:GetService("Players").LocalPlayer
+        
+        game.ReplicatedStorage.GameStats["Player_".. plr.Name].Total.DeathCause.Value = "Times up"
+        
+    end)
+end
+
+if TavrosFriendly then
+    executefromhttp("https://raw.githubusercontent.com/therealvan45/Doors-ShizoMode/refs/heads/main/TavrosFriendly.txt") -- Sheesh what are you doing here?
+end
+--Randomizer Settings for Entitites
+
+Kai_Chance=0
+Hodilki_chance=0
+E142_chance=0
+
+Koronba_Chance=0
+UtaneUta_Chance=0
+Silence_Chance=0
+Tavros_Chance=0
+
+BeerChance=0
+--Entity Spawn Functions
+
+
+
+function Spawn_Entity(entity)
+    if entity=="kai" and not blacklist_hard_enteties then
+        executefromhttp("https://raw.githubusercontent.com/therealvan45/Doors-ShizoMode/refs/heads/main/Kai.txt")
+    elseif entity=="UtaneUta" then
+        executefromhttp("https://raw.githubusercontent.com/therealvan45/Doors-ShizoMode/refs/heads/main/Utane_Uta.txt")
+    elseif entity=="HodilkiBrod" then
+        executefromhttp("https://raw.githubusercontent.com/therealvan45/Doors-ShizoMode/refs/heads/main/HodilkiBrod.txt")
+    elseif entity=="Koronba4gou" then
+        executefromhttp("https://raw.githubusercontent.com/therealvan45/Doors-ShizoMode/refs/heads/main/Koronba.txt")
+    elseif entity=="E142" then
+        executefromhttp("https://raw.githubusercontent.com/therealvan45/Doors-ShizoMode/refs/heads/main/E142.txt")
+    elseif entity=="Dima" then
+        executefromhttp("https://raw.githubusercontent.com/therealvan45/Doors-ShizoMode/refs/heads/main/Hyuikopk.txt")
+    elseif entity=="Silence" then
+        executefromhttp("https://raw.githubusercontent.com/therealvan45/Doors-ShizoMode/refs/heads/main/Silence.txt")
+    elseif entity=="tavros" and not blacklist_hard_enteties then
+        executefromhttp("https://raw.githubusercontent.com/therealvan45/Doors-ShizoMode/refs/heads/main/Tavros.txt")
+    end
+end
+
+function ToolSpawn(tool)
+    if tool=="Beer" then
+        SaySomething("Something got into my hands.. And i wonder what is this thing..")
+        executefromhttp("https://raw.githubusercontent.com/therealvan45/Doors-ShizoMode/refs/heads/main/BeerSpawn.txt")
+    end
+end
+
+if DeveloperMode==true then
+    SaySomething("Hello Developer! Here since you are a developer you can test out items. Say ;tools in chat to get items")
+    executefromhttp("https://raw.githubusercontent.com/therealvan45/Doors-ShizoMode/refs/heads/main/ToolForNoobd.txt")
+
+    game.Players.LocalPlayer.Chatted:Connect(function(msg)
+    if string.match(msg,";tools") then
+        ToolSpawn("Beer")
+    end
+    end)
+end
+-- Spawner.
+coroutine.wrap(function()
+    while true do
+        Kai_Chance=Rng:NextInteger(1,15)
+        Hodilki_chance=Rng:NextInteger(1,75)
+        E142_chance=Rng:NextInteger(1, 35)
+        if DebugMode then
+            if E142_chance==5 then
+                SaySomething("E142")
+            end
+            if Kai_Chance==7 then
+                SaySomething("kai")
+            end
+            if Hodilki_chance==20 then
+                SaySomething("HodilkiBrod")
+            end
+        end
+        game.ReplicatedStorage.GameData.LatestRoom.Changed:Wait()
+        wait(0)
+
+        if E142_chance==5 then
+            Spawn_Entity("E142")
+        end
+        if Kai_Chance==7 then
+            Spawn_Entity("kai")
+        end
+        if Hodilki_chance==20 then
+            Spawn_Entity("HodilkiBrod")
+        end
+    end
+end)()
+-- spawner every period
+coroutine.wrap(function()
+while true do
+    Koronba_Chance=RngForWaitEnt:NextInteger(1, 70)
+    UtaneUta_Chance=RngForWaitEnt:NextInteger(1,30)
+    Silence_Chance=RngForWaitEnt:NextInteger(1, 300)
+    Tavros_Chance=RngForWaitEnt:NextInteger(1, 130)
+    if DebugMode then
+        if UtaneUta_Chance==20 then
+            SaySomething("UtaneUta")
+        end
+        if Koronba_Chance==5 then
+            SaySomething("Koronba4gou")
+        end
+        if Silence_Chance==1 then
+            SaySomething("Silence")
+        end
+        if Tavros_Chance==1 then
+            SaySomething("Tavros")
+        end
+    end
+    if UtaneUta_Chance==20 then
+        Spawn_Entity("UtaneUta")
+    end
+    if Koronba_Chance==5 then
+        Spawn_Entity("Koronba4gou")
+    end
+    if Silence_Chance==1 then
+        Spawn_Entity("Silence")
+    end
+    if Tavros_Chance==1 then
+        Spawn_Entity("tavros")
+    end
+    wait(3)
+end
+end)()
+
+--every wait
+
+--Dima
+coroutine.wrap(function()
+    while true do
+        wait(60)
+        game.ReplicatedStorage.GameData.LatestRoom.Changed:Wait()
+        wait()
+        Spawn_Entity("Dima")
+        if DebugMode then
+            SaySomething("Dima")
+        end
+    end
+end)()
+
+--BeerSpawn
+coroutine.wrap(function()
+    while true do
+        BeerChance=RngForTools:NextInteger(1,150)
+        game.ReplicatedStorage.GameData.LatestRoom.Changed:Wait()
+        if BeerChance==10 then
+            ToolSpawn("Beer")
+        end
+    end
+end)()
